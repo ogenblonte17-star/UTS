@@ -1,0 +1,85 @@
+# Jawaban UTS — Cloud & Python workspaces (UV)
+
+## Soal 1 — Jelaskan keterkaitan antara SaaS, PaaS, dan IaaS dalam cloud computing
+
+**Singkatnya:**
+- **IaaS (Infrastructure as a Service)** menyediakan sumber daya infrastruktur dasar: mesin virtual, jaringan, storage, IP, load balancer. Contoh: AWS EC2, Google Compute Engine.
+- **PaaS (Platform as a Service)** menyediakan platform runtime dan layanan pengembangan di atas infrastruktur: container orchestration, buildpacks, database managed, managed runtimes. Contoh: Heroku, Google App Engine.
+- **SaaS (Software as a Service)** adalah aplikasi yang langsung digunakan oleh end-user, dibangun di atas PaaS/IaaS. Contoh: Gmail, Salesforce.
+
+**Keterkaitan:**
+- IaaS menyediakan blok bangunan paling bawah. Di atas IaaS bisa dibangun layanan PaaS yang memudahkan developer menjalankan aplikasi (deployment, skalasi, provisioning).
+- PaaS memanfaatkan IaaS untuk menyediakan developer-facing runtime, middleware, dan tooling. Di atas PaaS, pengembang atau vendor dapat meluncurkan **SaaS** yang dipakai akhir pengguna.
+- Secara hirarkis: **IaaS → PaaS → SaaS**. Namun nyata di praktik ada tumpang tindih: penyedia IaaS juga bisa menawarkan PaaS, dan PaaS mungkin menawarkan layanan yang mirip SaaS.
+
+(Anda dapat memperluas poin ini di file markdown jika butuh penjelasan lebih panjang.)
+
+---
+
+## Soal 2 — Diagram keterkaitan cloud-native app, container, PaaS, dan SaaS
+
+Berikut diagram (Mermaid) yang menunjukkan keterkaitan: container & cloud-native app terletak di level aplikasi/platform, PaaS mengelola container/runtime, dan SaaS adalah aplikasi akhir yang di-deploy.
+
+```mermaid
+flowchart TD
+  subgraph Infra [IaaS (VMs, Network, Storage)]
+    infra[(Physical / Virtual Machines)]
+  end
+
+  subgraph Platform [PaaS (Platform)]
+    orchestrator[Container Orchestrator (Kubernetes)]
+    registry[Container Registry]
+    runtime[Managed Runtimes, DB-as-a-Service]
+  end
+
+  subgraph Apps [Cloud-native Apps]
+    container[Container (Docker/OCI)]
+    microservices[Microservices]
+    sidecars[Sidecars / Service Mesh]
+  end
+
+  subgraph SaaS [SaaS (End-user Apps)]
+    app_ui[Web App / Mobile App / API]
+  end
+
+  infra --> Platform
+  Platform --> Apps
+  Apps --> SaaS
+  container --> microservices
+  orchestrator --> container
+  registry --> container
+
+##soal 3
+# Benchmark Python 3.14 Free-Threaded (no GIL)
+
+Environment ini menggunakan Python 3.14 free-threaded (tanpa GIL) dan
+dua program digunakan untuk mengakses endpoint JSON sebanyak 20 kali.
+## 1. AsyncIO (aiohttp)
+- Total time: **0.618s**
+- Metode ini paling cepat di free-threaded
+- Cocok untuk I/O-bound dan concurrency tinggi
+- Free-threaded membuat event loop lebih efisien
+
+## 2. Multiprocessing (requests + multiprocessing)
+- Total time: **4.536s**
+- Lebih lambat karena overhead membuat banyak proses baru
+- Untuk permintaan HTTP singkat, multiprocessing tidak efisien
+
+# Benchmark Python 3.14 Free-Threaded (no GIL)
+
+Environment ini menggunakan Python 3.14 free-threaded (tanpa GIL) dan
+dua program digunakan untuk mengakses endpoint JSON sebanyak 20 kali.
+## 1. AsyncIO (aiohttp)
+- Total time: **0.618s**
+- Metode ini paling cepat di free-threaded
+- Cocok untuk I/O-bound dan concurrency tinggi
+- Free-threaded membuat event loop lebih efisien
+
+## 2. Multiprocessing (requests + multiprocessing)
+- Total time: **4.536s**
+- Lebih lambat karena overhead membuat banyak proses baru
+- Untuk permintaan HTTP singkat, multiprocessing tidak efisien
+
+
+
+
